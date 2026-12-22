@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Adresse IP de la box.",
+        "data": { "host": "Adresse IP" }
+      }
+    },
+    "progress": {
+      "pair": "Vérifie que l'écran de la box affiche le code **{code}**, puis touche « Autoriser »."
+    },
+    "error": {
+      "invalid_host": "Entre une adresse IP, par exemple 192.168.1.20.",
+      "cannot_connect": "Box injoignable.",
+      "busy": "Une autre demande est en cours : réessaie dans un instant.",
+      "refused": "Refusé sur l'écran de la box.",
+      "expired": "Demande expirée : réessaie."
+    },
+    "abort": {
+      "reauth_successful": "La box est de nouveau associée.",
+      "reconfigure_successful": "Adresse changée.",
+      "single_instance_allowed": "La box est déjà configurée."
+    }
+  }
+}
