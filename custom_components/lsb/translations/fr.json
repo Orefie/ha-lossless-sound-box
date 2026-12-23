@@ -3,7 +3,9 @@
     "step": {
       "user": {
         "description": "Adresse IP de la box.",
-        "data": { "host": "Adresse IP" }
+        "data": {
+          "host": "Adresse IP"
+        }
       }
     },
     "progress": {
@@ -20,6 +22,90 @@
       "reauth_successful": "La box est de nouveau associée.",
       "reconfigure_successful": "Adresse changée.",
       "single_instance_allowed": "La box est déjà configurée."
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "Sortie audio",
+        "state": {
+          "hdmi": "HDMI",
+          "usb": "USB",
+          "jack": "Jack",
+          "optical": "Optique"
+        }
+      },
+      "source": {
+        "name": "Source",
+        "state": {
+          "lms": "LMS",
+          "bt": "Bluetooth"
+        }
+      }
+    },
+    "switch": {
+      "amp_wake": {
+        "name": "Allumer l'ampli à la lecture"
+      },
+      "pairing": {
+        "name": "Appairage Bluetooth"
+      },
+      "bluetooth": {
+        "name": "Bluetooth"
+      },
+      "output_hdmi": {
+        "name": "HDMI"
+      },
+      "output_usb": {
+        "name": "USB"
+      },
+      "output_jack": {
+        "name": "Jack"
+      },
+      "output_optical": {
+        "name": "Optique"
+      }
+    },
+    "number": {
+      "vol_max": {
+        "name": "Volume maximum de l'ampli"
+      },
+      "standby_min": {
+        "name": "Veille de l'ampli sans musique"
+      }
+    },
+    "button": {
+      "sleep": {
+        "name": "Endormir"
+      },
+      "poweroff": {
+        "name": "Éteindre"
+      },
+      "wake": {
+        "name": "Réveiller"
+      }
+    },
+    "sensor": {
+      "memory": {
+        "name": "Mémoire utilisée"
+      },
+      "disk_free": {
+        "name": "Espace libre"
+      },
+      "wifi": {
+        "name": "Signal Wi-Fi"
+      },
+      "bt_device": {
+        "name": "Appareil Bluetooth"
+      },
+      "bt_title": {
+        "name": "Titre Bluetooth"
+      }
+    },
+    "binary_sensor": {
+      "amp_on": {
+        "name": "Ampli"
+      }
     }
   }
 }

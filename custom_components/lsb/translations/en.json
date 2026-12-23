@@ -3,7 +3,9 @@
     "step": {
       "user": {
         "description": "IP address of the box.",
-        "data": { "host": "IP address" }
+        "data": {
+          "host": "IP address"
+        }
       }
     },
     "progress": {
@@ -20,6 +22,90 @@
       "reauth_successful": "The box is paired again.",
       "reconfigure_successful": "Address changed.",
       "single_instance_allowed": "The box is already configured."
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "Audio output",
+        "state": {
+          "hdmi": "HDMI",
+          "usb": "USB",
+          "jack": "Jack",
+          "optical": "Optical"
+        }
+      },
+      "source": {
+        "name": "Source",
+        "state": {
+          "lms": "LMS",
+          "bt": "Bluetooth"
+        }
+      }
+    },
+    "switch": {
+      "amp_wake": {
+        "name": "Turn on amplifier on playback"
+      },
+      "pairing": {
+        "name": "Bluetooth pairing"
+      },
+      "bluetooth": {
+        "name": "Bluetooth"
+      },
+      "output_hdmi": {
+        "name": "HDMI"
+      },
+      "output_usb": {
+        "name": "USB"
+      },
+      "output_jack": {
+        "name": "Jack"
+      },
+      "output_optical": {
+        "name": "Optical"
+      }
+    },
+    "number": {
+      "vol_max": {
+        "name": "Amplifier maximum volume"
+      },
+      "standby_min": {
+        "name": "Amplifier standby without music"
+      }
+    },
+    "button": {
+      "sleep": {
+        "name": "Sleep"
+      },
+      "poweroff": {
+        "name": "Power off"
+      },
+      "wake": {
+        "name": "Wake up"
+      }
+    },
+    "sensor": {
+      "memory": {
+        "name": "Memory used"
+      },
+      "disk_free": {
+        "name": "Free space"
+      },
+      "wifi": {
+        "name": "Wi-Fi signal"
+      },
+      "bt_device": {
+        "name": "Bluetooth device"
+      },
+      "bt_title": {
+        "name": "Bluetooth title"
+      }
+    },
+    "binary_sensor": {
+      "amp_on": {
+        "name": "Amplifier"
+      }
     }
   }
 }

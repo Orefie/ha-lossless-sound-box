@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ssl
+from typing import Any
 
 import aiohttp
 
@@ -15,6 +16,14 @@ TIMEOUT = aiohttp.ClientTimeout(total=30, connect=5)
 
 class BoxError(Exception):
     """Box injoignable ou réponse inattendue."""
+
+
+class BoxDenied(BoxError):
+    """Jeton refusé : association retirée."""
+
+
+class BoxRefused(BoxError):
+    """La box a répondu, mais refuse ou ne peut pas."""
 
 
 class BoxBusy(BoxError):
@@ -80,6 +89,24 @@ class Box:
                 return r.status, await r.json()
         except (aiohttp.ClientError, TimeoutError, ValueError) as e:
             raise BoxError(str(e)) from e
+
+    async def _api(self, method: str, route: str, **kw) -> dict:
+        status, d = await self._json(method, f"/{route}", **kw)
+        if status == 403:
+            raise BoxDenied
+        if status != 200:
+            raise BoxRefused(d.get("error", f"réponse {status}"))
+        return d
+
+    async def async_get(self, route: str) -> dict:
+        return await self._api("GET", route)
+
+    async def async_post(self, route: str, body: dict) -> dict:
+        return await self._api("POST", route, json=body)
+
+    async def async_lms(self, player: str, *command: Any) -> dict:
+        body = {"id": 1, "method": "slim.request", "params": [player, list(command)]}
+        return await self._api("POST", "lms/jsonrpc.js", json=body)
 
     async def async_authorized(self) -> bool:
         """Jeton toujours accepté par la box ?"""

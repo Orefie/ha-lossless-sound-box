@@ -103,7 +103,7 @@ class ProxyView(HomeAssistantView):
         if not entries or entries[0].state is not ConfigEntryState.LOADED:
             return self.json_message("box non prête", HTTPStatus.SERVICE_UNAVAILABLE)
         entry = entries[0]
-        box = entry.runtime_data
+        box = entry.runtime_data.box
 
         headers = box.headers
         data = None
