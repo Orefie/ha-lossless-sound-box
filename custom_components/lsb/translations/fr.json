@@ -54,16 +54,16 @@
         "name": "Bluetooth"
       },
       "output_hdmi": {
-        "name": "HDMI"
+        "name": "Sortie HDMI"
       },
       "output_usb": {
-        "name": "USB"
+        "name": "Sortie USB"
       },
       "output_jack": {
-        "name": "Jack"
+        "name": "Sortie jack"
       },
       "output_optical": {
-        "name": "Optique"
+        "name": "Sortie optique"
       }
     },
     "number": {

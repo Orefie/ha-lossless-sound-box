@@ -12,6 +12,6 @@ Alexa ne connaît ni les listes ni les nombres : partager ces interrupteurs.
 |---|---|---|
 | LSB | réveille la box | l'endort |
 | LSB Bluetooth | passe sur le Bluetooth | revient à LMS |
-| LSB HDMI, Optique, Jack, USB | la musique passe sur cette sortie | arrête la musique, si la sortie est en service |
+| LSB Sortie HDMI, optique, jack, USB | la musique passe sur cette sortie | arrête la musique, si la sortie est en service |
 
 Ne pas partager « Éteindre » et « Redémarrer ».

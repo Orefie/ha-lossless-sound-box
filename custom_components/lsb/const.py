@@ -1,7 +1,7 @@
 """Constantes."""
 
 DOMAIN = "lsb"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 CONF_CA = "ca"
 CONF_MACS = "macs"
 
