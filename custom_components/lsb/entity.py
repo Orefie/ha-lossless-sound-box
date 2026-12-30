@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Base des entités : une seule box, un seul appareil."""
 
 from __future__ import annotations

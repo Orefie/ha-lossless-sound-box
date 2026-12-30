@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Réglages marche/arrêt, et commandes vocales.
 
 Alexa, par Matter, ne connaît ni les listes ni les nombres : la box, chaque

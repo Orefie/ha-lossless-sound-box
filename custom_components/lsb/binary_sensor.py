@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Denon allumé ou en veille."""
 
 from __future__ import annotations

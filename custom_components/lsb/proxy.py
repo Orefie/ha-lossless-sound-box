@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Relais de la page de la box.
 
 Un cadre (iframe) n'envoie pas le jeton de Home Assistant : le panneau, lui

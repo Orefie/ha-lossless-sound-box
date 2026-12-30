@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Orefie
 /* Panneau « LSB » : ouvre une session, puis affiche la page de la box. */
 const RENEW_MS = 10 * 60 * 1000;
 

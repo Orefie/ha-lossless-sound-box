@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """État de la box et du Bluetooth."""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Réglages du Denon : volume maximum, veille."""
 
 from __future__ import annotations

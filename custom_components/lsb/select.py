@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Sortie audio, et source LMS ou Bluetooth."""
 
 from __future__ import annotations

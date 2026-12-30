@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Endormir, réveiller, redémarrer, éteindre."""
 
 from __future__ import annotations

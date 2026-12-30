@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Orefie
 """Ajout de la box : adresse, puis code à accepter sur son écran."""
 
 from __future__ import annotations
