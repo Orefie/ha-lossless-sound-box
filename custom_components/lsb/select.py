@@ -8,9 +8,9 @@ from homeassistant.components.select import SelectEntity, SelectEntityDescriptio
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import OUTPUTS, PLAYERS
+from .const import OUTPUTS
 from .coordinator import LsbConfigEntry, LsbCoordinator
-from .entity import LsbEntity, bt_playing
+from .entity import LsbEntity, bt_playing, output_name, output_players
 
 PARALLEL_UPDATES = 1
 SOURCES = ["lms", "bt"]
@@ -31,15 +31,15 @@ class OutputSelect(LsbEntity, SelectEntity):
     @property
     def options(self) -> list[str]:
         """Sorties présentes, plus celle en service (DAC USB tout juste débranché)."""
-        there = {*self.state_part.get("available", OUTPUTS), self.state_part.get("player")}
-        return [name for mac, name in OUTPUTS.items() if mac in there]
+        there = {*output_players(self.state_part), self.current_option}
+        return [name for name in OUTPUTS.values() if name in there]
 
     @property
     def current_option(self) -> str | None:
-        return OUTPUTS.get(self.state_part.get("player", ""))
+        return output_name(self.state_part.get("player"))
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_send("output", {"player": PLAYERS[option]})
+        await self.async_use_output(option)
 
 
 class SourceSelect(LsbEntity, SelectEntity):

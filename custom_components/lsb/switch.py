@@ -19,7 +19,7 @@ from homeassistant.helpers.event import async_call_later
 
 from .const import OUTPUTS
 from .coordinator import LsbConfigEntry, LsbCoordinator
-from .entity import LsbEntity, bt_playing
+from .entity import LsbEntity, bt_playing, output_name, output_players
 
 PARALLEL_UPDATES = 1
 CHECK_SECS = 5  # la box répond environ 3 s après un réveil
@@ -66,7 +66,7 @@ async def async_setup_entry(
     async_add_entities(
         [
             Power(box),
-            *(Output(box, mac, name) for mac, name in OUTPUTS.items()),
+            *(Output(box, name) for name in OUTPUTS.values()),
             *(Switch(box, d, d.route) for d in SWITCHES),
         ]
     )
@@ -89,28 +89,28 @@ class Switch(LsbEntity, SwitchEntity):
 class Output(LsbEntity, SwitchEntity):
     """Allumé : la musique passe sur cette sortie. Éteint : elle s'y arrête."""
 
-    def __init__(self, coordinator: LsbCoordinator, mac: str, name: str) -> None:
+    def __init__(self, coordinator: LsbCoordinator, name: str) -> None:
         super().__init__(
             coordinator,
             SwitchEntityDescription(key=f"output_{name}", translation_key=f"output_{name}"),
             "output",
         )
-        self.mac = mac
+        self.output = name
 
     @property
     def available(self) -> bool:
-        return super().available and self.mac in self.state_part.get("available", OUTPUTS)
+        return super().available and self.output in output_players(self.state_part)
 
     @property
     def is_on(self) -> bool:
-        return self.state_part.get("player") == self.mac
+        return output_name(self.state_part.get("player")) == self.output
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        await self.coordinator.async_send("output", {"player": self.mac})
+        await self.async_use_output(self.output)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         if self.is_on:
-            await self.coordinator.async_stop(self.mac)
+            await self.coordinator.async_stop(self.state_part["player"])
 
 
 class Power(LsbEntity, SwitchEntity):

@@ -6,16 +6,27 @@ from __future__ import annotations
 
 from typing import Any
 
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, OUTPUTS
 from .coordinator import LsbCoordinator
 
 
 def bt_playing(bt: dict[str, Any]) -> bool:
     return any(d["playing"] for d in bt.get("devices", []))
+
+
+def output_name(mac: str | None) -> str | None:
+    """Sortie d'un lecteur, d'après la fin de son adresse."""
+    return OUTPUTS.get((mac or "").rpartition(":")[2])
+
+
+def output_players(output: dict[str, Any]) -> dict[str, str]:
+    """Sorties présentes : {"hdmi": adresse du lecteur, ...}, telles que la box les donne."""
+    return {name: mac for mac in output.get("available", []) if (name := output_name(mac))}
 
 
 class LsbEntity(CoordinatorEntity[LsbCoordinator]):
@@ -43,3 +54,9 @@ class LsbEntity(CoordinatorEntity[LsbCoordinator]):
     @property
     def available(self) -> bool:
         return super().available and bool(self.state_part)
+
+    async def async_use_output(self, name: str) -> None:
+        """Fait passer la musique sur cette sortie."""
+        if not (mac := output_players(self.state_part).get(name)):
+            raise HomeAssistantError("Sortie absente")
+        await self.coordinator.async_send("output", {"player": mac})

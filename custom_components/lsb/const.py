@@ -3,7 +3,7 @@
 """Constantes."""
 
 DOMAIN = "lsb"
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 CONF_CA = "ca"
 CONF_MACS = "macs"
 
@@ -12,11 +12,6 @@ URL_SESSION = "/api/lsb/session"
 URL_STATIC = "/lsb_static"
 COOKIE = "lsb_session"
 
-# lecteurs LMS de la box : une sortie chacun
-OUTPUTS = {
-    "02:4c:53:42:00:01": "hdmi",
-    "02:4c:53:42:00:02": "usb",
-    "02:4c:53:42:00:03": "jack",
-    "02:4c:53:42:00:04": "optical",
-}
-PLAYERS = {name: mac for mac, name in OUTPUTS.items()}
+# lecteurs LMS de la box, une sortie chacun : fin de leur adresse
+# (le début change d'une box à l'autre : lu dans ses réponses)
+OUTPUTS = {"01": "hdmi", "02": "usb", "03": "jack", "04": "optical"}
