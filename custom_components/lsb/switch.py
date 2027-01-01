@@ -99,11 +99,17 @@ class Output(LsbEntity, SwitchEntity):
 
     @property
     def available(self) -> bool:
-        return super().available and self.output in output_players(self.state_part)
+        """USB sans rien de branché : éteint, pas en panne (les autres sorties répondent)."""
+        there = output_players(self.state_part)
+        return super().available and (self.output in there or (self.output == "usb" and bool(there)))
 
     @property
     def is_on(self) -> bool:
-        return output_name(self.state_part.get("player")) == self.output
+        """La box garde l'USB en mémoire après un débranchement : présent, aussi."""
+        return (
+            output_name(self.state_part.get("player")) == self.output
+            and self.output in output_players(self.state_part)
+        )
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         await self.async_use_output(self.output)

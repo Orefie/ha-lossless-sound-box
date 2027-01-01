@@ -17,6 +17,7 @@ from homeassistant.helpers.typing import ConfigType
 from .box import Box, BoxError
 from .const import CONF_CA, DOMAIN, URL_STATIC, VERSION
 from .coordinator import LsbConfigEntry, LsbCoordinator
+from .echo import EchoRelay
 from .proxy import ProxyView, Sessions, SessionView
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -61,6 +62,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LsbConfigEntry) -> bool:
     await coordinator.async_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    EchoRelay(hass, coordinator).async_start()
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=DOMAIN,

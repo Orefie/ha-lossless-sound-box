@@ -58,5 +58,5 @@ class LsbEntity(CoordinatorEntity[LsbCoordinator]):
     async def async_use_output(self, name: str) -> None:
         """Fait passer la musique sur cette sortie."""
         if not (mac := output_players(self.state_part).get(name)):
-            raise HomeAssistantError("Sortie absente")
+            raise HomeAssistantError("USB : rien de branché" if name == "usb" else "Sortie absente")
         await self.coordinator.async_send("output", {"player": mac})
